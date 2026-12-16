@@ -1,0 +1,16 @@
+[package]
+name = "composter-java-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes = "0.9.4"
+bytes = "1.12.2"
+cfb8 = "0.9.1"
+flate2 = "1.1.11"
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+uuid = "1.29.3"

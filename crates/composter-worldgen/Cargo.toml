@@ -1,0 +1,17 @@
+[package]
+name = "composter-worldgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+composter-world = { version = "0.1.0", path = "../composter-world" }
+composter-data = { version = "0.1.0", path = "../composter-data" }
+composter-blocks = { version = "0.1.0", path = "../composter-blocks" }
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+composter-anvil = { version = "0.1.0", path = "../composter-anvil" }
+flate2 = "1.1.11"
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+

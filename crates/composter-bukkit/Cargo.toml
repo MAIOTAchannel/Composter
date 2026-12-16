@@ -1,0 +1,31 @@
+[package]
+name = "composter-bukkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Embeds a JVM and runs Spigot/Bukkit plugins against the Rust core"
+
+[features]
+# Enables the `gen-blocks` developer tool.
+gen = ["dep:serde_json"]
+
+[[bin]]
+name = "gen-blocks"
+path = "src/bin/gen_blocks.rs"
+required-features = ["gen"]
+
+[dependencies]
+jni = { version = "0.22.4", features = ["invocation"] }
+composter-anvil = { version = "0.1.0", path = "../composter-anvil" }
+composter-core = { version = "0.1.0", path = "../composter-core" }
+composter-data = { version = "0.1.0", path = "../composter-data" }
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+composter-world = { version = "0.1.0", path = "../composter-world" }
+serde_json = { version = "1", optional = true }
+thiserror = "2.0.21"
+tracing = "0.1.44"
+uuid = "1.29.3"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["sync"] }

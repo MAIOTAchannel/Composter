@@ -1,0 +1,23 @@
+[package]
+name = "composter-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+composter-anvil = { version = "0.1.0", path = "../composter-anvil" }
+composter-blocks = { version = "0.1.0", path = "../composter-blocks" }
+composter-data = { version = "0.1.0", path = "../composter-data" }
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+composter-world = { version = "0.1.0", path = "../composter-world" }
+composter-worldgen = { version = "0.1.0", path = "../composter-worldgen" }
+flate2 = "1.1.11"
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["sync"] }
+tracing = "0.1.44"
+uuid = "1.29.3"
+
+[dev-dependencies]
+composter-world = { version = "0.1.0", path = "../composter-world" }

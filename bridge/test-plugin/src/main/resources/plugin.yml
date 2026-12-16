@@ -1,0 +1,105 @@
+name: McsTestPlugin
+version: "1.0"
+main: dev.composter.testplugin.TestPlugin
+api-version: "26.3"
+load: STARTUP
+description: Exercises the Composter Bukkit bridge.
+commands:
+  hello:
+    description: Greets the sender.
+    usage: /hello
+    aliases: [greet]
+  adminhello:
+    description: Tests a permission-restricted tab completer.
+    usage: /adminhello
+    permission: mcstest.adminhello
+  setstone:
+    description: Sets a stone block and teleports the player on top of it.
+    usage: /setstone <x> <y> <z>
+  status:
+    description: Reports what the plugin has seen.
+    usage: /status
+  worldstate:
+    description: Exercises the world clock, difficulty, and spawn through Bukkit.
+    usage: /worldstate
+  connprobe:
+    description: Switches the connection event probe.
+    usage: /connprobe on|off
+  multiworld:
+    description: Creates, uses and unloads worlds through Bukkit.
+    usage: /multiworld
+  smprobe:
+    description: Exercises chat, custom click, server link, map, sculk, remote console and hide events through Bukkit.
+    usage: /smprobe <step>
+  blockevents:
+    description: Exercises piston, redstone, physics, drop and experience events through Bukkit.
+    usage: /blockevents <step>
+  trialvault:
+    description: Exercises trial spawner spawn, vault display and loot dispense events through Bukkit.
+    usage: /trialvault <step>
+  vehprobe:
+    description: Exercises vehicles and the wither through Bukkit on the native core.
+    usage: /vehprobe <step>
+  blockmisc:
+    description: Exercises TNT priming, sponge, fluid, hopper, furnace and brewing events through Bukkit.
+    usage: /blockmisc <step>
+  entityevents:
+    description: Triggers entity life events (spawn, remove, merge, split, power, zap, transform) on the native core.
+    usage: /entityevents
+  behaviours:
+    description: Exercises brushing and door breaking through Bukkit.
+    usage: /behaviours <step>
+  decorationprobe:
+    description: Exercises banner and skull snapshots in the isolated integration test.
+    usage: /decorationprobe
+  specprobe:
+    description: Exercises the species state of typed entities (ageing, taming, creeper, villager) through Bukkit.
+    usage: /specprobe
+  batch18:
+    description: Exercises sign states, particles, client resends and the PVP rule through Bukkit.
+    usage: /batch18
+  advprobe:
+    description: Exercises PlayerAdvancementCriterionGrantEvent through Bukkit.
+    usage: /advprobe <step>
+  mobevents:
+    description: Triggers mob events (strider, plates, fire, dragon phase, barter) on the native core.
+    usage: /mobevents
+  wcprobe:
+    description: Exercises the world and client-report events through Bukkit.
+    usage: /wcprobe <step>
+  serverstate:
+    description: Exercises item meta, dropped items, block queries and server data through Bukkit.
+    usage: /serverstate
+  apifamilies:
+    description: Exercises game rules, spawning, ray casts and riding through Bukkit.
+    usage: /apifamilies
+  structuresapi:
+    description: Exercises structures, data packs and unsafe values through Bukkit.
+    usage: /structuresapi
+  identity:
+    description: Checks object identity of players and worlds.
+    usage: /identity
+  registry:
+    description: Touches registry-backed API constants.
+    usage: /registry
+  starve:
+    description: Starts more long-running async tasks than any fixed pool, then a probe task.
+    usage: /starve
+  starve-release:
+    description: Lets the blocked async tasks finish.
+    usage: /starve-release
+  periods:
+    description: Exercises period 0 and negative periods of runTaskTimer.
+    usage: /periods [start|stop]
+  asyncapi:
+    description: Calls the thread-safe API subset from an async task.
+    usage: /asyncapi
+  exithook:
+    description: Runs the JVM shutdown hook's logic on a side thread.
+    usage: /exithook
+  compatharness:
+    description: Exercises the 10 representative plugin compatibility workloads.
+    usage: /compatharness [step]
+permissions:
+  mcstest.adminhello:
+    default: op

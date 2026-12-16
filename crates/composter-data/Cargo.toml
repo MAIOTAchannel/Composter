@@ -1,0 +1,11 @@
+[package]
+name = "composter-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+composter-world = { version = "0.1.0", path = "../composter-world" }
+serde_json = "1.0.157"

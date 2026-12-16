@@ -1,0 +1,20 @@
+[package]
+name = "composter-bedrock-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes = "0.9.4"
+base64 = "0.23.1"
+ctr = "0.10.1"
+flate2 = "1.1.11"
+composter-nbt = { version = "0.1.0", path = "../composter-nbt" }
+p384 = { version = "0.14.0", features = ["ecdh", "pkcs8"] }
+rand = "0.10.4"
+rsa = { version = "0.10.0", features = ["pkcs1v15"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+uuid = "1.29.3"

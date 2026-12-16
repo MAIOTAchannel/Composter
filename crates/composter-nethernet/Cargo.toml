@@ -1,0 +1,25 @@
+[package]
+name = "composter-nethernet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Authenticated NetherNet HTTP signaling and WebRTC data channel transport"
+
+[dependencies]
+base64 = "0.23.1"
+bytes = "1.12.2"
+http-body-util = "0.1.5"
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+composter-bedrock-protocol = { version = "0.1.0", path = "../composter-bedrock-protocol" }
+p384 = { version = "0.14.0", features = ["ecdsa", "pkcs8"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+str0m = { version = "=0.26.0", default-features = false, features = ["aws-lc-rs"] }
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["net", "rt", "time", "macros", "sync"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["io-util"] }

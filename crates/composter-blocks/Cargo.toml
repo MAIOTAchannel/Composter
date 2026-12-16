@@ -1,0 +1,10 @@
+[package]
+name = "composter-blocks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+composter-world = { version = "0.1.0", path = "../composter-world" }
+composter-data = { version = "0.1.0", path = "../composter-data" }

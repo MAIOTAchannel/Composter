@@ -1,0 +1,17 @@
+[package]
+name = "composter-raknet"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Server side of RakNet (protocol 11) for Minecraft Bedrock Edition, on tokio UDP"
+
+[dependencies]
+bytes = "1.12.2"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["net", "rt", "macros", "sync", "time"] }
+tracing = "0.1.44"
+
+[dev-dependencies]
+rust-raknet = "1.4.0"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }

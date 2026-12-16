@@ -1,0 +1,2 @@
+# The last TSV field can be empty. Keep its delimiter and use stable line endings.
+docs/parity/**/*.tsv text eol=lf whitespace=-blank-at-eol

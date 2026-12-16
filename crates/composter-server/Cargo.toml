@@ -1,0 +1,55 @@
+[package]
+name = "composter-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["nethernet"]
+nethernet = ["composter-bedrock/nethernet", "dep:composter-bedrock-protocol", "dep:p384", "dep:rsa", "dep:windows-sys", "dep:zeroize", "dep:libc"]
+nethernet-interop = ["nethernet", "dep:str0m"]
+
+[[test]]
+name = "nethernet_entry"
+required-features = ["nethernet-interop"]
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101.0", optional = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_Threading"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2.191", optional = true }
+
+[dependencies]
+composter-bedrock-protocol = { path = "../composter-bedrock-protocol", optional = true }
+rsa = { version = "0.10.0", optional = true }
+zeroize = { version = "1.9.2", optional = true }
+p384 = { version = "0.14.0", features = ["ecdsa", "pkcs8"], optional = true }
+str0m = { version = "=0.26.0", default-features = false, features = ["aws-lc-rs"], optional = true }
+composter-skins = { version = "0.1.0", path = "../composter-skins" }
+anyhow = "1.0.105"
+composter-anvil = { version = "0.1.0", path = "../composter-anvil" }
+composter-bedrock = { version = "0.1.0", path = "../composter-bedrock" }
+composter-bukkit = { version = "0.1.0", path = "../composter-bukkit" }
+composter-core = { version = "0.1.0", path = "../composter-core" }
+composter-java = { version = "0.1.0", path = "../composter-java" }
+composter-world = { version = "0.1.0", path = "../composter-world" }
+composter-worldgen = { version = "0.1.0", path = "../composter-worldgen" }
+composter-data = { version = "0.1.0", path = "../composter-data" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "signal", "time"] }
+toml = "1.2.3"
+uuid = "1.29.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+[dev-dependencies]
+base64 = "0.23.1"
+tempfile = "3.27.0"
+bytes = "1.12.2"
+composter-bedrock-protocol = { path = "../composter-bedrock-protocol" }
+composter-data = { path = "../composter-data" }
+composter-java-protocol = { path = "../composter-java-protocol" }
+composter-world = { path = "../composter-world" }
+tokio = { version = "1.54.1", features = ["net", "rt-multi-thread", "time", "io-util", "macros", "sync"] }
