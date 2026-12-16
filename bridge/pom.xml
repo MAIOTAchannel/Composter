@@ -13,6 +13,7 @@
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spigot.api.version>26.3-R0.1-SNAPSHOT</spigot.api.version>
+    <resolver.version>2.0.27</resolver.version>
     <stubs.dir>${project.build.directory}/generated-sources/stubs</stubs.dir>
   </properties>
 
@@ -31,22 +32,16 @@
       <artifactId>spigot-api</artifactId>
       <version>${spigot.api.version}</version>
     </dependency>
-    <!-- Needed by the API's LibraryLoader (plugin.yml "libraries:"); the API declares them as
-         "provided" because a server is expected to bring them. -->
+    <!-- The Maven 3 supplier selects a matching provider and HTTP transport. -->
     <dependency>
-      <groupId>org.apache.maven</groupId>
-      <artifactId>maven-resolver-provider</artifactId>
-      <version>3.9.16</version>
+      <groupId>org.apache.maven.resolver</groupId>
+      <artifactId>maven-resolver-supplier-mvn3</artifactId>
+      <version>${resolver.version}</version>
     </dependency>
     <dependency>
       <groupId>org.apache.maven.resolver</groupId>
       <artifactId>maven-resolver-connector-basic</artifactId>
-      <version>2.0.27</version>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.maven.resolver</groupId>
-      <artifactId>maven-resolver-transport-http</artifactId>
-      <version>1.9.27</version>
+      <version>${resolver.version}</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
