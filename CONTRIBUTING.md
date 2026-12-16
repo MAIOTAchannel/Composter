@@ -5,12 +5,12 @@ Thank you for your interest in contributing to **Composter**!
 ## Development Prerequisites
 
 - [Rust](https://rustup.rs/) (stable, Edition 2024)
-- **JDK 25** and **Maven** *(required only if modifying `bridge/` or running Bukkit bridge tests)*
-- **Python 3** *(for `docs/parity/verify.py`)*
+- **JDK 25** for reference preparation and **Maven** for the Bukkit bridge
+- **Python 3.12+** and the [local build inputs](PUBLIC_BUILD.md)
 
 ## Before Opening a Pull Request
 
-Please run the following checks locally so CI passes cleanly:
+Prepare the local inputs first, then run these checks:
 
 ```bash
 # 1. Lint with Clippy (warnings are denied)
@@ -19,10 +19,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 # 2. Run Rust workspace tests
 cargo test --workspace --locked
 
-# 3. Verify recorded vanilla parity datasets
-python3 docs/parity/verify.py
-
-# 4. If you touched bridge/ or composter-bukkit:
+# 3. If you touched bridge/ or composter-bukkit:
 mvn -B -f bridge/pom.xml package
 ```
 

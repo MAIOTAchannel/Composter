@@ -1,6 +1,6 @@
 # Local reference and build preparation
 
-This is a source-only staging checkout. No official game JARs, generated game tables, previous Git history, old CI artifacts, or binary releases are included. The generated files below stay on your computer and must not be committed.
+This is a source-only repository. No official game JARs, generated game tables, previous Git history, old CI artifacts, or binary releases are included. The generated files below stay on your computer and must not be committed.
 
 ## 1. Prepare local inputs
 
@@ -36,17 +36,15 @@ false pass. Run an individual comparison with `cargo test -p <crate>
 <test_name> -- --ignored`, after supplying the fixture printed by the
 test. No fixture from a private checkout should be committed as a build fix.
 
-## Before any public launch
+## Preparing a source release
 
 - Recheck the independent build on each supported platform and confirm any limitations for tests that use private fixtures.
 - Verify source provenance and redistribution rights before publication. Keep the Geyser attribution and other existing notices.
 - Keep distribution, Actions artifacts containing compiled datasets, and Pages disabled until separately approved. Do not upload generated data to this repository.
 
+1. Select a reviewed commit on main. Check the full tree for local inputs, credentials and generated files. Record the exact commit, tests run, supported clients and known limitations.
+2. Create a draft GitHub release for that commit using a new version tag such as `v0.1.0`. Mark preview builds as pre-releases. Generate notes from merged pull requests and add direct commits and migration instructions manually.
+3. Review the tag target, notes and source contents before publishing. Version tags cannot be moved or deleted under the current rules. Published release assets are immutable. Use a new version for corrections.
+4. Verify the published source archive against the selected commit and repeat the documented build from a clean directory.
 
-For the final candidate, export only the reviewed tree to a new private
-repository, without copying any Git objects from staging. Put only the
-new root commit on `main` and verify it with
-`python -I tools/check_public_snapshot.py --repo <candidate> --approved <reviewed-json>`.
-The manifest binds paths and blob bytes to the reviewed source, not just
-the count of files. Obtain an inventory with the same tool without
-`--approved`; an inventory is not itself approval to publish.
+The root-only checker in `tools/check_public_snapshot.py` is for the original import. It does not validate subsequent releases.
