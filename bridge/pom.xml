@@ -147,6 +147,30 @@
         <artifactId>maven-jar-plugin</artifactId>
         <version>3.5.1</version>
       </plugin>
+      <!-- The launcher loads every JAR here. Never mix older Resolver JARs
+           with the current dependency set on an incremental package. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-clean-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>clear-runtime-jars</id>
+            <phase>prepare-package</phase>
+            <goals><goal>clean</goal></goals>
+            <configuration>
+              <excludeDefaultDirectories>true</excludeDefaultDirectories>
+              <filesets>
+                <fileset>
+                  <directory>${project.build.directory}/libs</directory>
+                  <includes><include>*.jar</include></includes>
+                  <followSymlinks>false</followSymlinks>
+                </fileset>
+              </filesets>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <!-- 2. API + runtime dependencies next to the bridge jar. -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
