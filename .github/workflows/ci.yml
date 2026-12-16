@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: CI gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # These packages build directly from a public checkout. The rest of the
+      # workspace requires the generated inputs described in PUBLIC_BUILD.md.
+      - name: Build and test packages without game data
+        shell: bash
+        run: |
+          packages=(-p composter-nbt -p composter-raknet -p composter-world -p xtask)
+          cargo build --locked "${packages[@]}"
+          cargo test --locked "${packages[@]}"
