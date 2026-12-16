@@ -335,7 +335,9 @@ fn main() {
             if let Some(uuid) = name.strip_suffix(".dat").and_then(|u| u.parse().ok()) {
                 match state.load_player(uuid) {
                     Ok(Some(data)) => state.save_player(uuid, &data).unwrap(),
-                    other => eprintln!("player {uuid}: {other:?}"),
+                    // Storage errors can include the UUID-bearing source path.
+                    Ok(None) => eprintln!("player data missing"),
+                    Err(_) => eprintln!("player data could not be read"),
                 }
             }
         }

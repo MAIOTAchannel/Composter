@@ -75,7 +75,7 @@ img { display: block; max-width: 100%; }
 
 .hero {
   display: grid;
-  grid-template-columns: 1fr 1.04fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   column-gap: clamp(1.5rem, 4vw, 4rem);
   padding-top: clamp(2rem, 5vw, 4.3rem);
 }
@@ -127,8 +127,9 @@ h1 { font-size: clamp(4.15rem, 7.15vw, 7rem); line-height: .97; letter-spacing: 
 .source-link, .section-head > a, .download-meta > a, .prose a, .setup-reference > a { font-weight: 700; }
 .hero-art {
   align-self: stretch;
+  width: 100%;
   min-height: 25rem;
-  aspect-ratio: 1.2;
+  aspect-ratio: 1.1;
   position: relative;
   overflow: hidden;
   border-radius: .8rem .8rem .8rem 3rem;
@@ -214,10 +215,10 @@ code { font: .9em var(--mono); overflow-wrap: anywhere; }
 
 @media (max-width: 58rem) {
   .shell { width: min(100% - 3rem, 75rem); }
-  .hero-art { min-height: 22rem; }
+  .hero-art { min-height: 20rem; }
   h1 { font-size: clamp(3.25rem, 7.5vw, 5rem); }
   :lang(ja) h1 { font-size: clamp(2.08rem, 4.9vw, 3rem); }
-  .versions > div { flex-direction: column; padding-inline: 1rem; }
+  .versions > div { flex-direction: column; justify-content: start; padding-inline: 1rem; }
 }
 @media (max-width: 43rem) {
   .masthead-inner { flex-wrap: wrap; gap: .45rem 1rem; padding-block: .65rem .55rem; }
@@ -228,7 +229,7 @@ code { font: .9em var(--mono); overflow-wrap: anywhere; }
   .hero-copy { padding: 0; }
   .hero-copy > p:not(.release-mark) { margin-top: .9rem; }
   .hero-actions { margin-top: 1.15rem; }
-  .hero-art { min-height: 0; aspect-ratio: 1.22; }
+  .hero-art { min-height: 0; aspect-ratio: 1.1; }
   .versions { margin-top: 0; }
   .versions > div { padding: .68rem .55rem; }
   .versions strong, .versions span { font-size: .79rem; }
