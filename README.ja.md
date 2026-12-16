@@ -67,9 +67,9 @@ Composterは、Rustで実装したスタンドアロンのMinecraftサーバー�
 
 ## 🚀 クイックスタート
 
-### [v0.1.0 プレビュー版をダウンロード](https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.0)
+### [v0.1.1 プレビュー版をダウンロード](https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.1)
 
-[Windows x64 (ZIP)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-windows-x86_64.zip) · [Linux x86_64 (tar.gz)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-linux-x86_64.tar.gz) · [SHA-256](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/SHA256SUMS.txt)
+[Windows x64 (ZIP)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.1/composter-0.1.1-windows-x86_64.zip) · [Linux x86_64 (tar.gz)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.1/composter-0.1.1-linux-x86_64.tar.gz) · [SHA-256](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.1/SHA256SUMS.txt)
 
 書き込み可能な新しいフォルダーに展開し、Windowsでは `.\composter-server.exe`、Linuxでは `./composter-server` を実行します。新しいテスト用ワールドを使用し、終了時は `stop` と入力してください。Bukkitブリッジと公式ゲームJARは別途用意してください。
 
