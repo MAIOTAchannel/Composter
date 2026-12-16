@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || !github.event.deleted
+    name: Package ${{ matrix.platform }} x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows
+            runner: windows-2025
+            extension: zip
+          - platform: linux
+            runner: ubuntu-24.04
+            extension: tar.gz
+    env:
+      PYTHONUTF8: '1'
+      CARGO_PROFILE_RELEASE_DEBUG: '0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check release commit and version
+        if: github.event_name == 'push'
+        run: |
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          python -I - <<'PY'
+          import os, tomllib
+          with open("Cargo.toml", "rb") as source:
+              version = tomllib.load(source)["workspace"]["package"]["version"]
+          if os.environ["GITHUB_REF_NAME"] != "v" + version:
+              raise SystemExit(f"Expected tag v{version} for this workspace")
+          PY
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Rust and standard library notices
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rust-docs
+          rustup override set 1.100.1
+          rustc -Vv
+      - name: Generate local reference tables
+        run: |
+          python -I tools/release_inputs.py
+          python -I tools/prepare_java_reference.py
+          python -I tools/prepare_reference_data.py
+          git diff --exit-code --quiet
+      - name: Build and package
+        run: |
+          cargo build --locked --release -p composter-server
+          python -I tools/package_release.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push'
+        with:
+          name: package-${{ matrix.platform }}
+          path: target/dist/*.${{ matrix.extension }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  draft:
+    name: Sign packages and create draft
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: package-*
+          merge-multiple: true
+          path: dist
+      - name: Check file names and calculate digests
+        working-directory: dist
+        shell: bash
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          windows="composter-$version-windows-x86_64.zip"
+          linux="composter-$version-linux-x86_64.tar.gz"
+          [[ -s "$windows" && -s "$linux" ]]
+          [[ $(find . -mindepth 1 | wc -l) -eq 2 ]]
+          sha256sum "$windows" "$linux" > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Attest both archives and SHA256SUMS.txt
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
+          create-storage-record: false
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --draft --prerelease --title "Composter $GITHUB_REF_NAME" --generate-notes
