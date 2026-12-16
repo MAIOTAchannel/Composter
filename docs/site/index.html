@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Composter, a standalone Minecraft server written in Rust for Java Edition and Bedrock Edition. Download the Windows or Linux preview.">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>Composter › A Rust server for Java &amp; Bedrock</title>
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ja" href="ja/">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Composter</a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#download">Download</a>
+        <a href="#setup">Setup</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="locale" aria-label="Language">
+        <span aria-current="page">EN</span>
+        <a href="ja/" lang="ja" hreflang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="release-mark"><span aria-hidden="true"></span>v0.1.0 preview</p>
+        <h1 id="hero-title">Two editions.<br>One world.</h1>
+        <p>Composter is a standalone Minecraft server written in Rust. Java and Bedrock players share a world without a separate translation proxy.</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">Get the preview <span aria-hidden="true">↓</span></a>
+          <a class="source-link" href="https://github.com/MAIOTAchannel/Composter">Source on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="terrain.webp" alt="" width="1000" height="1000" fetchpriority="high">
+      </figure>
+      <div class="versions" aria-label="Target versions">
+        <div><strong>Java Edition</strong><span>26.3</span></div>
+        <div><strong>Bedrock Edition</strong><span>1.26.60 / 1.26.70</span></div>
+        <div><strong>Bukkit API</strong><span>Optional Java 25 bridge</span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="download" aria-labelledby="download-title">
+      <div class="section-head">
+        <div>
+          <h2 id="download-title">Download the preview</h2>
+          <p>Use a new test world for v0.1.0. Back up any existing world before trying a migration.</p>
+        </div>
+        <a href="https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.0">Release notes <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="downloads">
+        <a class="download" href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-windows-x86_64.zip">
+          <span><strong>Windows</strong><small>x64 / ZIP</small></span><span class="download-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="download" href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-linux-x86_64.tar.gz">
+          <span><strong>Linux</strong><small>x86_64 / tar.gz</small></span><span class="download-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <div class="download-meta">
+        <p>Linux requires glibc 2.35 or newer and <code>libgcc_s</code>.</p>
+        <a href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/SHA256SUMS.txt">SHA-256 checksums <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="setup-band" id="setup" aria-labelledby="setup-title">
+      <div class="shell setup-grid">
+        <div>
+          <h2 id="setup-title">Start a local server</h2>
+          <ol class="steps">
+            <li><strong>Verify and extract.</strong> Compare the archive with the published SHA-256 checksum using <code>Get-FileHash</code> or <code>sha256sum</code>. Extract it into a new, writable folder.</li>
+            <li><strong>Run it from that folder.</strong> The first start creates <code>server.toml</code> and a world.</li>
+            <li><strong>Connect from the same computer.</strong> Keep online authentication enabled. Type <code>stop</code> in the server console to save and exit.</li>
+          </ol>
+        </div>
+        <div class="setup-reference">
+          <div class="terminal" aria-label="Launch commands">
+            <p>Windows PowerShell</p>
+            <pre><code>.composter-server.exe</code></pre>
+            <p>Linux shell</p>
+            <pre><code>./composter-server</code></pre>
+          </div>
+          <dl class="addresses">
+            <div><dt>Java Edition</dt><dd><code>127.0.0.1:25565</code></dd></div>
+            <div><dt>Bedrock Edition</dt><dd><code>127.0.0.1:19132</code></dd></div>
+          </dl>
+          <a href="https://github.com/MAIOTAchannel/Composter/blob/main/PUBLIC_BUILD.md">Build from source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell handbook" aria-labelledby="config-title">
+      <div>
+        <h2 id="config-title">Server settings</h2>
+        <p>Edit <code>server.toml</code> while the server is stopped.</p>
+      </div>
+      <dl class="settings">
+        <div><dt><code>bind</code>, <code>online_mode</code></dt><dd>Java listener and online authentication. Both editions listen on loopback by default, and online authentication is enabled.</dd></div>
+        <div><dt><code>[bedrock]</code></dt><dd>Bedrock listener and transport. NetherNet is the default, with RakNet available for legacy UDP.</dd></div>
+        <div><dt><code>[world]</code></dt><dd>Save location, seed and generation. Set <code>vanilla_jar</code> to a locally supplied official server JAR for structure templates.</dd></div>
+        <div><dt><code>[plugins]</code></dt><dd>Java installation, bridge JAR and plugin directory.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section shell handbook" id="plugins" aria-labelledby="plugins-title">
+      <div>
+        <h2 id="plugins-title">Bukkit plugins</h2>
+        <p>The optional bridge runs plugins against the public Bukkit API in an embedded Java 25 JVM.</p>
+      </div>
+      <div class="prose">
+        <p>Set up JDK 25 and build the bridge separately. The preview archives contain the server executable with generated game tables. Supply the bridge, Java runtime and official server JAR separately as needed.</p>
+        <p>Put plugin JARs in the configured plugin directory and check the startup log for each result. CraftBukkit internals, NMS, ProtocolLib and Paper-specific APIs are outside the bridge’s scope.</p>
+        <a href="https://github.com/MAIOTAchannel/Composter/tree/main/bridge">Bukkit bridge setup <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section shell handbook" id="support" aria-labelledby="support-title">
+      <div>
+        <h2 id="support-title">Support</h2>
+        <p>Share the server version, OS, client edition and steps to reproduce when reporting a bug. Remove credentials and personal information from logs.</p>
+      </div>
+      <div class="prose">
+        <p>The v0.1.0 release checks covered Java status, Bedrock NetherNet join metadata and clean shutdown on Windows and Debian. Authenticated gameplay, plugin compatibility and structure generation still need release-level testing.</p>
+        <ul class="support-links">
+          <li><a href="https://github.com/MAIOTAchannel/Composter/issues">GitHub issues <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/MAIOTAchannel/Composter/security/policy">Private security reporting <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/MAIOTAchannel/Composter#verification">Project verification results <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Composter</a>
+        <p>Composter is an independent project with no affiliation with Mojang or Microsoft. This preview is provided as is. The project licenses describe the terms.</p>
+      </div>
+      <nav aria-label="Licenses">
+        <a href="https://github.com/MAIOTAchannel/Composter/blob/main/LICENSE">Rust license (Apache 2.0)</a>
+        <a href="https://github.com/MAIOTAchannel/Composter/blob/main/bridge/LICENSE">Bridge license (GPLv3)</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

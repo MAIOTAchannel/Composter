@@ -1,0 +1,22 @@
+name: Feature request / 機能要望
+description: Suggest a change to Composter / 改善したい点を提案する
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do? / 実現したいこと
+      description: Include the edition, client version or plugin if relevant. / 関連するエディションやバージョンも記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior / 希望する動作
+      description: Give an example and explain how to verify it. / 具体例と確認方法を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and alternatives / 互換性への影響・代替案

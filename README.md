@@ -15,6 +15,18 @@
 </p>
 
 <p>
+  <a href="https://github.com/MAIOTAchannel/Composter/releases"><img src="https://img.shields.io/github/v/release/MAIOTAchannel/Composter?include_prereleases&amp;label=release" alt="Release" /></a>
+  <a href="https://github.com/MAIOTAchannel/Composter/actions/workflows/ci.yml"><img src="https://github.com/MAIOTAchannel/Composter/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://github.com/MAIOTAchannel/Composter/releases"><img src="https://img.shields.io/github/downloads/MAIOTAchannel/Composter/total?label=downloads" alt="Downloads" /></a>
+</p>
+<p>
+  <a href="https://maiotachannel.github.io/Composter/">Website</a> ·
+  <a href="docs/wiki/Home.md">Server guide</a> ·
+  <a href="https://github.com/MAIOTAchannel/Composter/discussions">Discussions</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p>
   <a href="PUBLIC_BUILD.md"><strong>Build from source</strong></a>
   &nbsp;•&nbsp;
   <a href="bridge/README.md">Bukkit bridge</a>

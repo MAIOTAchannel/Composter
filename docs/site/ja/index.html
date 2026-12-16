@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Composterは、Java版と統合版を同じワールドにつなぐRust製Minecraftサーバーです。WindowsとLinux向けのプレビュー版を試せます。">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>Composter › Java版と統合版をつなぐRust製サーバー</title>
+  <link rel="alternate" hreflang="en" href="../">
+  <link rel="alternate" hreflang="ja" href="./">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../favicon.png" type="image/png">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Composter</a>
+      <nav class="navigation" aria-label="メインナビゲーション">
+        <a href="#download">ダウンロード</a>
+        <a href="#setup">導入</a>
+        <a href="#plugins">プラグイン</a>
+        <a href="#support">サポート</a>
+      </nav>
+      <div class="locale" aria-label="言語">
+        <a href="../" lang="en" hreflang="en">EN</a>
+        <span aria-current="page">日本語</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="release-mark"><span aria-hidden="true"></span>v0.1.0 プレビュー</p>
+        <h1 id="hero-title">Java版と統合版、<br>ひとつのワールドへ。</h1>
+        <p>Composterは、Rustで実装したスタンドアロンのMinecraftサーバーです。別の変換プロキシを用意せず、Java版と統合版で同じワールドに接続できます。</p>
+        <div class="hero-actions">
+          <a class="button" href="#download">プレビュー版を入手 <span aria-hidden="true">↓</span></a>
+          <a class="source-link" href="https://github.com/MAIOTAchannel/Composter">GitHubでソースを見る <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="../terrain.webp" alt="" width="1000" height="1000" fetchpriority="high">
+      </figure>
+      <div class="versions" aria-label="対応目標">
+        <div><strong>Java版</strong><span>26.3</span></div>
+        <div><strong>統合版</strong><span>1.26.60 / 1.26.70</span></div>
+        <div><strong>Bukkit API</strong><span>オプションのJava 25ブリッジ</span></div>
+      </div>
+    </section>
+
+    <section class="section shell" id="download" aria-labelledby="download-title">
+      <div class="section-head">
+        <div>
+          <h2 id="download-title">プレビュー版をダウンロード</h2>
+          <p>v0.1.0は新規のテスト用ワールドでお試しください。既存ワールドの移行を試す前に、バックアップを取ってください。</p>
+        </div>
+        <a href="https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.0">リリースノート <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="downloads">
+        <a class="download" href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-windows-x86_64.zip">
+          <span><strong>Windows</strong><small>x64 / ZIP</small></span><span class="download-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="download" href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-linux-x86_64.tar.gz">
+          <span><strong>Linux</strong><small>x86_64 / tar.gz</small></span><span class="download-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <div class="download-meta">
+        <p>Linuxではglibc 2.35以降と <code>libgcc_s</code> が必要です。</p>
+        <a href="https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/SHA256SUMS.txt">SHA-256チェックサム <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="setup-band" id="setup" aria-labelledby="setup-title">
+      <div class="shell setup-grid">
+        <div>
+          <h2 id="setup-title">手元のPCで起動</h2>
+          <ol class="steps">
+            <li><strong>確認して展開。</strong> <code>Get-FileHash</code> または <code>sha256sum</code> で配布ファイルのSHA-256を照合し、新しい書き込み可能なフォルダーに展開します。</li>
+            <li><strong>展開先で実行。</strong> 初回起動時に <code>server.toml</code> とワールドが作られます。</li>
+            <li><strong>同じPCから接続。</strong> オンライン認証は有効のまま使います。保存して終了するには、サーバーコンソールに <code>stop</code> と入力します。</li>
+          </ol>
+        </div>
+        <div class="setup-reference">
+          <div class="terminal" aria-label="起動コマンド">
+            <p>Windows PowerShell</p>
+            <pre><code>.composter-server.exe</code></pre>
+            <p>Linux シェル</p>
+            <pre><code>./composter-server</code></pre>
+          </div>
+          <dl class="addresses">
+            <div><dt>Java版</dt><dd><code>127.0.0.1:25565</code></dd></div>
+            <div><dt>統合版</dt><dd><code>127.0.0.1:19132</code></dd></div>
+          </dl>
+          <a href="https://github.com/MAIOTAchannel/Composter/blob/main/PUBLIC_BUILD.md">ソースからのビルド手順 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell handbook" aria-labelledby="config-title">
+      <div>
+        <h2 id="config-title">サーバー設定</h2>
+        <p>サーバーを停止してから <code>server.toml</code> を編集します。</p>
+      </div>
+      <dl class="settings">
+        <div><dt><code>bind</code>、<code>online_mode</code></dt><dd>Java版の待ち受けとオンライン認証。既定では両エディションともループバックで待ち受け、オンライン認証が有効です。</dd></div>
+        <div><dt><code>[bedrock]</code></dt><dd>統合版の待ち受けと接続方式。既定はNetherNetで、従来のUDP接続にはRakNetも選べます。</dd></div>
+        <div><dt><code>[world]</code></dt><dd>ワールドの保存先、シード、生成設定。構造物テンプレートには、<code>vanilla_jar</code> に手元の公式サーバーJARを指定します。</dd></div>
+        <div><dt><code>[plugins]</code></dt><dd>Javaの配置先、ブリッジJAR、プラグインフォルダー。</dd></div>
+      </dl>
+    </section>
+
+    <section class="section shell handbook" id="plugins" aria-labelledby="plugins-title">
+      <div>
+        <h2 id="plugins-title">Bukkitプラグイン</h2>
+        <p>オプションのブリッジを使うと、公開Bukkit APIのプラグインを組み込みのJava 25 JVMで実行できます。</p>
+      </div>
+      <div class="prose">
+        <p>JDK 25を用意し、別途ブリッジをビルドします。配布アーカイブには生成テーブルを組み込んだサーバー実行ファイルが入っています。ブリッジ、Java実行環境、公式サーバーJARは必要に応じて用意してください。</p>
+        <p>設定したフォルダーにプラグインJARを置き、起動ログで個別の読み込み結果を確認します。CraftBukkit内部API、NMS、ProtocolLib、Paper固有APIは対象外です。</p>
+        <a href="https://github.com/MAIOTAchannel/Composter/tree/main/bridge">Bukkitブリッジの導入手順 <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section shell handbook" id="support" aria-labelledby="support-title">
+      <div>
+        <h2 id="support-title">サポート</h2>
+        <p>不具合の報告には、サーバーのバージョン、OS、クライアントのエディション、再現手順を添えてください。ログを共有する前に認証情報や個人情報を取り除いてください。</p>
+      </div>
+      <div class="prose">
+        <p>v0.1.0では、WindowsとDebianでJava版のステータス応答、統合版のNetherNet接続情報、正常終了を確認しました。認証付きプレイ、プラグイン互換性、構造物生成は配布時の検証範囲外です。</p>
+        <ul class="support-links">
+          <li><a href="https://github.com/MAIOTAchannel/Composter/issues">GitHub Issues <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/MAIOTAchannel/Composter/security/policy">脆弱性の非公開報告 <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/MAIOTAchannel/Composter/blob/main/README.ja.md#verification">プロジェクトの検証結果 <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>Composter</a>
+        <p>Composterは独立したプロジェクトで、MojangやMicrosoftとは提携していません。プレビュー版は現状のまま提供されます。詳しい条件は各ライセンスを参照してください。</p>
+      </div>
+      <nav aria-label="ライセンス">
+        <a href="https://github.com/MAIOTAchannel/Composter/blob/main/LICENSE">Rust側のライセンス（Apache 2.0）</a>
+        <a href="https://github.com/MAIOTAchannel/Composter/blob/main/bridge/LICENSE">ブリッジのライセンス（GPLv3）</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

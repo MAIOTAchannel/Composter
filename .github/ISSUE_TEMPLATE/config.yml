@@ -3,3 +3,6 @@ contact_links:
   - name: Report a vulnerability privately / 脆弱性の非公開報告
     url: https://github.com/MAIOTAchannel/Composter/security/advisories/new
     about: Please keep security reports out of public issues. 脆弱性の詳細は非公開でお知らせください。
+  - name: Questions and ideas / 質問と相談
+    url: https://github.com/MAIOTAchannel/Composter/discussions
+    about: Ask about installation, configuration and plugins. / 導入・設定・プラグインの相談はこちらへ。
