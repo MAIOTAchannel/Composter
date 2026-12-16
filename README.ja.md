@@ -55,6 +55,14 @@ Composterは、Rustで実装したスタンドアロンのMinecraftサーバー�
 
 ## 🚀 クイックスタート
 
+### [v0.1.0 プレビュー版をダウンロード](https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.0)
+
+[Windows x64 (ZIP)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-windows-x86_64.zip) · [Linux x86_64 (tar.gz)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-linux-x86_64.tar.gz) · [SHA-256](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/SHA256SUMS.txt)
+
+書き込み可能な新しいフォルダーに展開し、Windowsでは `.\composter-server.exe`、Linuxでは `./composter-server` を実行します。新しいテスト用ワールドを使用し、終了時は `stop` と入力してください。Bukkitブリッジと公式ゲームJARは別途用意してください。
+
+### ソースからビルド
+
 Rust/Cargo（stable）、Python 3.12以上、Git、JDK 25が必要です。Bukkitブリッジを使う場合はMavenも用意してください。先に[ビルド手順](PUBLIC_BUILD.md)に沿って、公式Java 26.3サーバーJAR、指定バージョンの生成ツール、統合版向けの参照入力を配置してください。クローンだけではビルドできません。
 
 ```sh

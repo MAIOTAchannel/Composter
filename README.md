@@ -55,6 +55,14 @@ Composter is a standalone Minecraft server written in Rust. Java and Bedrock cli
 
 ## 🚀 Quick Start
 
+### [Download v0.1.0 (preview)](https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.0)
+
+[Windows x64 (ZIP)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-windows-x86_64.zip) · [Linux x86_64 (tar.gz)](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/composter-0.1.0-linux-x86_64.tar.gz) · [SHA-256](https://github.com/MAIOTAchannel/Composter/releases/download/v0.1.0/SHA256SUMS.txt)
+
+Extract into a new writable directory. Run `.\composter-server.exe` on Windows or `./composter-server` on Linux. Use a fresh test world and type `stop` to shut down. The optional Bukkit bridge and official game JAR are separate.
+
+### Build from source
+
 Install stable Rust/Cargo, Python 3.12+, Git, and JDK 25. For Bukkit, install Maven as well. Use the [build guide](PUBLIC_BUILD.md) to put the exact Java 26.3 server JAR, the pinned generator tools, and the Bedrock reference inputs in place. A fresh clone is not sufficient by itself.
 
 ```sh
