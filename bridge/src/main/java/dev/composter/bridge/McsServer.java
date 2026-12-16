@@ -58,7 +58,7 @@ import dev.composter.bridge.stub.ServerStub;
 /** {@link org.bukkit.Server} backed by the core (through a {@link CoreBackend}). */
 final class McsServer extends ServerStub {
     static final String NAME = "Composter";
-    static final String VERSION = "0.1.0 (MC: 26.3)";
+    static final String VERSION = "0.1.1 (MC: 26.3)";
     static final String BUKKIT_VERSION = "26.3-R0.1-SNAPSHOT";
 
     private final Logger logger = Logger.getLogger("Minecraft");

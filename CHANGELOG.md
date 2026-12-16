@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.1.1](https://github.com/MAIOTAchannel/Composter/releases/tag/v0.1.1) — 2026-12-17 · Preview
+
+- Updated the optional Spigot 26.3 bridge to Maven Resolver 2.0.27 and provider 3.10.3. Plugin libraries now resolve without the removed service locator. Packaging refreshes runtime JARs to prevent mixing old and new dependencies.
+- Rebuild the bridge from this tag and replace its JAR and libs together. The standalone server archives do not bundle the bridge. See [bridge setup](bridge/README.md).
+- Removed player identifiers from failed Anvil player-read diagnostics. Command-order generation no longer waits on unrelated world chunks.
+
 - Added automated checks, release packaging, security analysis and weekly dependency updates.
 - Added bilingual installation guides, a discussion area and feature requests.
 
