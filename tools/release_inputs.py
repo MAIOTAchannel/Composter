@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / ".tools"
 BEDROCK = ROOT / ".reference/bedrock"
 SERVER = "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar"
-VINEFLOWER = "https://repo.maven.apache.org/maven2/org/vineflower/vineflower/1.12.0/vineflower-1.12.0.jar"
+VINEFLOWER = "https://github.com/Vineflower/vineflower/releases/download/1.12.0/vineflower-1.12.0.jar"
 REVISIONS = {
     "df-mc/dragonfly": "0f9a3a5736267db60bf46e92d408f81be1de9a64",
     "GeyserMC/mappings": "6e7d6c55736f8363535434d02b0391f202e9b399",
