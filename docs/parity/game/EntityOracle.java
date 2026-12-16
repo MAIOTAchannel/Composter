@@ -386,7 +386,23 @@ public class EntityOracle {
         }
     }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
+        try {
+            runOracle(args);
+        } catch (Throwable failure) {
+            // The GameTest server has worker threads: propagate failures rather
+            // than leaving the process alive while its main thread has exited.
+            failure.printStackTrace(System.err);
+            System.exit(1);
+        }
+        System.exit(0);
+    }
+
+    private static boolean isScenario(String line) {
+        return !line.isEmpty() && !line.startsWith("id\t") && !line.startsWith("#");
+    }
+
+    private static void runOracle(String[] args) throws Exception {
         // VersionCommand renders java.util.Date in the JVM's time zone. Match
         // the dedicated core's UTC convention independent of the test host.
         java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("UTC"));
@@ -399,6 +415,13 @@ public class EntityOracle {
             var init = GameTestServer.class.getDeclaredMethod("initServer"); init.setAccessible(true); init.invoke(test);
             String orderPath = System.getenv("COMPOSTER_COMMAND_ORDER_OUT");
             if (orderPath != null) recordCommandOrder(Path.of(orderPath));
+            var cases = Files.readAllLines(Path.of(args[1]));
+            out.println("id\trep\ttick\tkey\tvalue");
+            // Release builds request the command tree only. No player or ticking chunks are needed.
+            if (orderPath != null && cases.stream().noneMatch(EntityOracle::isScenario)) {
+                srv.halt(false);
+                return;
+            }
             level = srv.overworld();
             var cookie = CommonListenerCookie.createInitial(new GameProfile(new UUID(0, 42), "Audit"), false);
             player = new ServerPlayer(srv, level, cookie.gameProfile(), cookie.clientInformation());
@@ -429,10 +452,9 @@ public class EntityOracle {
                 }
                 throw new IllegalStateException("scenario chunks never became ticking");
             }
-            out.println("id\trep\ttick\tkey\tvalue");
             var only = System.getenv("COMPOSTER_ENTITY_ONLY");
-            for (var line : Files.readAllLines(Path.of(args[1]))) {
-                if (line.isEmpty() || line.startsWith("id\t") || line.startsWith("#")) continue;
+            for (var line : cases) {
+                if (!isScenario(line)) continue;
                 var col = line.split("\t", -1);
                 // id family reps size observe tolerance steps
                 if (only != null && !Arrays.asList(only.split(",")).contains(col[0])) continue;
@@ -540,12 +562,6 @@ public class EntityOracle {
             }
             out.flush();
             srv.halt(false);
-        } catch (Throwable failure) {
-            // The GameTest server has worker threads: propagate failures rather
-            // than leaving the process alive while its main thread has exited.
-            failure.printStackTrace(System.err);
-            System.exit(1);
         }
-        System.exit(0);
     }
 }
