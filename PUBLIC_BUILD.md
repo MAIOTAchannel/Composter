@@ -1,6 +1,6 @@
 # Local reference and build preparation
 
-This is a source-only repository. No official game JARs, generated game tables, previous Git history, old CI artifacts, or binary releases are included. The generated files below stay on your computer and must not be committed.
+For ready-to-run Windows and Linux builds, use [GitHub Releases](https://github.com/MAIOTAchannel/Composter/releases). These binaries embed generated game tables. The Git checkout and automatic source archives exclude those tables, compiled binaries and official game JARs. Prepare the inputs below to build locally. Never commit generated inputs or outputs.
 
 ## 1. Prepare local inputs
 
@@ -36,15 +36,12 @@ false pass. Run an individual comparison with `cargo test -p <crate>
 <test_name> -- --ignored`, after supplying the fixture printed by the
 test. No fixture from a private checkout should be committed as a build fix.
 
-## Preparing a source release
+## Preparing a release
 
 - Recheck the independent build on each supported platform and confirm any limitations for tests that use private fixtures.
 - Verify source provenance and redistribution rights before publication. Keep the Geyser attribution and other existing notices.
-- Keep distribution, Actions artifacts containing compiled datasets, and Pages disabled until separately approved. Do not upload generated data to this repository.
+- Publish only reviewed server packages, notices and checksums. Keep raw datasets, credentials, worlds and official game JARs out of Git, Pages and release archives. Pages deploys only the static files in `docs/site/`.
 
-1. Select a reviewed commit on main. Check the full tree for local inputs, credentials and generated files. Record the exact commit, tests run, supported clients and known limitations.
-2. Create a draft GitHub release for that commit using a new version tag such as `v0.1.0`. Mark preview builds as pre-releases. Generate notes from merged pull requests and add direct commits and migration instructions manually.
-3. Review the tag target, notes and source contents before publishing. Version tags cannot be moved or deleted under the current rules. Published release assets are immutable. Use a new version for corrections.
-4. Verify the published source archive against the selected commit and repeat the documented build from a clean directory.
+See [the release procedure](docs/RELEASING.md) for version tags, build verification, attestations and draft review. The first preview was built locally. Verify its immutable release with `gh release verify v0.1.0 --repo MAIOTAchannel/Composter`. This verifies the release contents, not the build environment.
 
 The root-only checker in `tools/check_public_snapshot.py` is for the original import. It does not validate subsequent releases.
