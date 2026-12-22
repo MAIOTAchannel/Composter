@@ -243,3 +243,5 @@ These figures come from earlier development builds. They are separate from the i
 - Do not commit local reference inputs, generated outputs, worlds, logs, or credentials. See [Contributing](CONTRIBUTING.md) and [private security reporting](SECURITY.md).
 - See the [Rust license](LICENSE), the [Bukkit bridge license](bridge/LICENSE), and the [Geyser asset attribution](crates/composter-bedrock/src/skin_geometry/SOURCE.md). These notices do not grant rights to redistribute Minecraft material.
 - Composter is an independent project and is not affiliated with or endorsed by Mojang or Microsoft.
+
+[Optional Java compatibility gateway and tested client protocols](docs/java-gateway.md)

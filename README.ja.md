@@ -243,3 +243,5 @@ flowchart LR
 - 参照入力、生成物、ワールド、ログ、認証情報をコミットしないでください。[貢献ガイド](CONTRIBUTING.md)と[脆弱性の非公開報告手順](SECURITY.md)も参照してください。
 - [Rust側のライセンス](LICENSE)、[Bukkitブリッジのライセンス](bridge/LICENSE)、[Geyser由来素材の表記](crates/composter-bedrock/src/skin_geometry/SOURCE.md)を確認してください。これらの表記はMinecraftの素材を再配布する許可ではありません。
 - Composterは独立したプロジェクトで、MojangやMicrosoftとは提携していません。
+
+[旧版 Java クライアント向けの任意導入ゲートウェイと接続試験](docs/java-gateway.md)
